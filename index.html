@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Live weather dashboard using Open-Meteo.">
+<title>SkyPulse — Weather Dashboard</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<div class="sky-decoration" aria-hidden="true">
+<div class="sunny-backdrop"></div>
+<div class="night-backdrop"></div>
+<div class="snow-backdrop"></div>
+<svg class="night-fx-defs" viewBox="0 0 1 1" aria-hidden="true">
+<defs><linearGradient id="meteor-tail" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0" stop-color="#f8fbff" stop-opacity="0"/><stop offset=".62" stop-color="#e8f0ff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient></defs>
+</svg>
+<span class="night-clouds"></span>
+<span class="snowfall"></span>
+<span class="shooting-stars">
+<svg class="meteor meteor-a" viewBox="0 0 240 60"><path d="M12 50 Q100 23 232 5" fill="none" stroke="url(#meteor-tail)" stroke-width="9" opacity=".32"/><path d="M12 50 Q100 23 232 5" fill="none" stroke="url(#meteor-tail)" stroke-width="2"/><circle cx="12" cy="50" r="2.7" fill="#fff"/></svg>
+<svg class="meteor meteor-b" viewBox="0 0 190 52"><path d="M10 44 Q82 21 183 4" fill="none" stroke="url(#meteor-tail)" stroke-width="8" opacity=".32"/><path d="M10 44 Q82 21 183 4" fill="none" stroke="url(#meteor-tail)" stroke-width="1.8"/><circle cx="10" cy="44" r="2.4" fill="#fff"/></svg>
+</span>
+</div>
+<main class="app">
+<header class="topbar"><a class="brand" href="#"><span class="sun">☼</span> SkyPulse</a><span class="live"><i></i> LIVE · AUTO REFRESH</span></header>
+<section class="intro"><p class="eyebrow">WEATHER, AT A GLANCE</p><h1>Find your <span>forecast.</span></h1><p>A little sunshine, a little rain — stay ready for what's ahead.</p></section>
+<section class="search-panel"><form id="search-form"><label class="sr-only" for="city-input">City name</label><span class="search-icon">⌕</span><input id="city-input" type="search" placeholder="Search a city — e.g. Chennai" required><button id="search-button">Search →</button></form><small>Try a city anywhere in the world.</small></section>
+<p id="status" class="status" role="status" aria-live="polite">Search for a city to see its current weather.</p>
+<section id="weather-card" class="weather-card" hidden aria-live="polite">
+<div class="weather-head"><div><p class="eyebrow">CURRENT CONDITIONS</p><h2 id="city-name">—</h2><p id="local-time" class="muted">Local time —</p></div><div id="weather-icon" class="weather-icon">☀️</div></div>
+<div class="temperature-row"><div><div class="temperature"><span id="temperature">--</span><sup>°C</sup></div><h3 id="condition">—</h3><p id="feels-like" class="muted">Feels like —°C</p></div><span id="day-state" class="day-state">—</span></div>
+<div class="metrics">
+<article><span>💧</span><small>Humidity</small><strong><b id="humidity">--</b><em>%</em></strong></article>
+<article><span>🌬️</span><small>Wind speed</small><strong><b id="wind">--</b><em> km/h</em></strong></article>
+<article><span>🌧️</span><small>Precipitation</small><strong><b id="rain">--</b><em> mm</em></strong></article>
+</div><footer class="card-footer"><span>Weather data by Open-Meteo</span><span id="observed-at"></span></footer>
+</section>
+<section class="tip"><span>✦</span><div><h3>Plan your day with confidence</h3><p>Search another city anytime to check its latest available weather conditions.</p></div></section>
+<footer class="footer"><span>SkyPulse Weather Dashboard</span><span>Fetch API · async/await · REST JSON</span></footer>
+</main>
+</body></html>
